@@ -1,49 +1,124 @@
 # Hyper Neuralese
 
-**Spend fewer tokens getting the answer, not just writing it.** An opt-in Freehand command and Codex skill for tasks that involve reading, changing and verifying files.
+**Use fewer model calls to finish a task.** Hyper Neuralese asks your coding assistant to group safe operations, process large results locally, and tell you what changed. It is a short Markdown instruction, not a background service or a new model.
 
-```text
-/hyper-neuralese Fix the planner’s ordering bug. Run the tests and check JSON output.
-```
-
-Example reply:
-
-> Fixed tie-breaking for ready tasks. 5 tests passed. JSON output verified. No API changes.
+**[Install](#install)** · **[Ask your AI to install it](#ask-your-ai-to-install-it)** · **[Other CLIs](#other-clis)** · **[Turn it off](#turn-it-off)** · **[Results](#results)**
 
 ## Install
 
-From this repository, run the line for your client. Python 3.10+, standard library only. No server, hooks or changes to your default instructions.
+Requires Python 3.10+ and no Python packages. [Download the ZIP](https://github.com/TheAbsoluteInterface/hyper-neuralese/archive/refs/heads/main.zip) and open a terminal in the extracted folder, or clone it:
 
 ```sh
-python3 install.py freehand  # /hyper-neuralese <task>
-python3 install.py codex     # $hyper-neuralese <task>
+git clone https://github.com/TheAbsoluteInterface/hyper-neuralese.git
+cd hyper-neuralese
 ```
 
-Use the command at the start of a new prompt. Restart the client if necessary. Freehand inserts the instructions directly, so the model doesn't need a separate turn to open a skill file. The Codex skill requires explicit invocation. Both use [the same source](skills/hyper-neuralese/SKILL.md).
+**Run just one line** for your CLI. On Windows, replace `python3` with `py -3` if needed.
 
-The installer won't replace a different file. To uninstall, remove only the installed command `~/.freehand/commands/hyper-neuralese.md` or the installed skill directory `~/.codex/skills/hyper-neuralese/`. Substitute `FREEHAND_HOME` or `CODEX_HOME` if set. Caveman can stay installed.
+| Your CLI | Install default + skill | Named shortcut |
+|---|---|---|
+| Freehand | `python3 install.py freehand` | `/hyper-neuralese <task>` |
+| Codex CLI | `python3 install.py codex` | `$hyper-neuralese <task>` |
+| Claude Code | `python3 install.py claude` | `/hyper-neuralese <task>` |
+| Gemini CLI | `python3 install.py gemini` | Ask to use the `hyper-neuralese` skill |
+| OpenCode | `python3 install.py opencode` | Ask to use the `hyper-neuralese` skill |
 
-## Why it can help
+**Start a new session.** Just ask your question. No command needed. The default applies across projects for that profile. The shortcut is also available, but invoking it on top of the default can repeat the instruction. Skill discovery depends on your client's version and settings.
 
-Each model call can send earlier context again. A five-word reply can't recover the tokens spent on six trips through the same log. Hyper Neuralese asks the model to:
+```text
+You: Fix the planner's ordering bug. Run the tests and check JSON output.
+ AI: Fixed tie-breaking for ready tasks. 5 tests passed. JSON output verified.
+```
 
-1. Read related evidence together when safe.
-2. Work and verify locally. Return the failures instead of printing every successful row.
-3. Report the change, evidence and remaining uncertainty. Keep exact values, warnings and requested detail.
+Want the full explanation? Ask for it. The prompt explicitly preserves requested detail, exact values, uncertainty and warnings. It does not change tool permissions, model settings or approval requirements.
 
-For example, given 10,000 records, compute the mismatch count locally and send the offending IDs. If you requested the whole table, it should still deliver the table. Keep approval boundaries and separate steps that depend on reviewing earlier results.
+### Choose what to install
 
-**Use plain Freehand for simple questions.** The prompt itself costs tokens. “Neuralese” refers to communicating only what's new against shared context, not access to hidden model states or a special tokenizer. This is a fresh implementation inspired by Caveman's terse replies, not a copy of its source.
-
-## Evidence
-
-**In four paired Freehand trials**, the command used 42,465 total tokens versus 94,695 for plain Freehand (55.2% fewer). Excluding cached input, the reduction was 32.5%. All eight outputs passed independent checks. This is a small two-task sample, not a quota or cost estimate.
-
-See [the paired Freehand benchmark](bench/README.md) for the counts, test cases, limitations and replay instructions. Run these checks offline without a model, API key or network:
+Replace `freehand` below with any preset above. Previewing and checking status never write files.
 
 ```sh
-python3 -m unittest discover -s tests -v
-python3 bench/score.py
+python3 install.py freehand --dry-run       # Preview paths
+python3 install.py freehand --status        # Check both components
+python3 install.py freehand --skill-only    # Add just the command or skill
+python3 install.py freehand --default-only  # Add just the startup instruction
 ```
 
-[MIT license](LICENSE)
+The last two options **add** the selected component, leaving the other untouched. Running the same install twice won't duplicate it. Freehand uses a custom command instead of a skill listing so it can insert the prompt directly. For simple questions, skill-only mode may be cheaper than sending instructions on every session.
+
+## Ask your AI to install it
+
+Copy this into your CLI, replacing `freehand` with your preset. The [installer](install.py) is plain Python; no admin rights, API keys or account access are needed.
+
+```text
+Install Hyper Neuralese for freehand only, as both the default and a named skill or command.
+Clone https://github.com/TheAbsoluteInterface/hyper-neuralese into a fresh directory or use my existing checkout.
+Inspect install.py. From that directory run python3 install.py freehand --dry-run.
+Check the paths are for the right profile. If paths are unexpected or files conflict, stop and ask me.
+Otherwise run python3 install.py freehand and then python3 install.py freehand --status.
+Tell me which files changed, how to start a new session, and how to undo it. Don't change other clients.
+```
+
+## Other CLIs
+
+**No installer needed:** paste this into your client's persistent instructions or system prompt. If it has neither, paste it at the beginning of a task.
+
+```text
+Where safe: one targeted read batch, one work+verify batch. Compute locally; surface exceptions only. Reply with the delta. Preserve requirements, exact values, uncertainty and warnings.
+```
+
+If your client loads a UTF-8 Markdown instructions file or supports `SKILL.md` directories, supply either path or both. Replace the example paths with the ones your client actually reads. Don't point `--instructions` at JSON, YAML, TOML or executable files.
+
+```sh
+python3 install.py custom --instructions ~/.mycli/RULES.md --skills-dir ~/.mycli/skills --dry-run
+```
+
+Remove `--dry-run` to install. The skill goes under `skills/hyper-neuralese/SKILL.md`. For project-only defaults, use `python3 install.py custom --instructions /path/to/project/AGENTS.md` if your client reads that file. This can change a tracked file, so review before committing.
+
+## Turn it off
+
+Run from the checkout, then start a new session. Replace `freehand` with your preset, or repeat your custom paths.
+
+```sh
+python3 install.py freehand --remove --default-only  # Keep the shortcut
+python3 install.py freehand --remove --skill-only    # Keep the default
+python3 install.py freehand --remove                 # Remove both
+```
+
+<details>
+<summary>Where files go and how to troubleshoot</summary>
+
+| Preset | Startup file | Command or skill, relative to the same folder |
+|---|---|---|
+| Freehand | `~/.freehand/AGENTS.md` | `commands/hyper-neuralese.md` |
+| Codex | `~/.codex/AGENTS.md` | `skills/hyper-neuralese/` including `agents/openai.yaml` |
+| Claude Code | `~/.claude/CLAUDE.md` | `skills/hyper-neuralese/` |
+| Gemini CLI | `~/.gemini/GEMINI.md` | `skills/hyper-neuralese/` |
+| OpenCode | `~/.config/opencode/AGENTS.md` | `skills/hyper-neuralese/` |
+
+- Respects `FREEHAND_HOME`, `CODEX_HOME`, `CLAUDE_CONFIG_DIR` and `XDG_CONFIG_HOME` for the corresponding presets. Codex uses an existing nonempty `AGENTS.override.md` in preference to `AGENTS.md`.
+- The installer appends a marked block, preserves surrounding instructions and rejects edited blocks or conflicting skill files. Uninstall leaves unrelated files alone; empty instruction files and directories may remain. Back up any hand edits before resolving conflicts.
+- `--status` checks files, not whether the client loaded them. If defaults disappear, check for a launcher regenerating instructions, a different profile, client context limits, or project rules. Check your client's skill list if the shortcut is missing.
+- No need to remove other skills. Avoid enabling multiple contradictory default styles.
+
+</details>
+
+## Results
+
+In **four paired Freehand trials**, the named command used **55.2% fewer total tokens** and **32.5% fewer tokens excluding cached input**. All eight outputs passed independent checks.
+
+| Across the two tasks | Plain Freehand | Hyper Neuralese |
+|---|---:|---:|
+| Model calls | 24 | 12 |
+| Total tokens | 94,695 | 42,465 |
+| Excluding cached input | 48,871 | 32,993 |
+
+Why it can help: each model call can send earlier context again. Instead of pasting 10,000 rows, compute the mismatch count locally and return the relevant IDs. Keep steps separate if they require review or approval.
+
+This small benchmark measured **Freehand's command**, not startup mode or other clients. It does not predict billing or subscription quota. “Neuralese” means sharing only new information here, not access to hidden model states. Inspired by Caveman's terse replies; independently implemented.
+
+[Benchmark and limitations](bench/README.md) · [Replay instructions](bench/method.md) · [Skill source](skills/hyper-neuralese/SKILL.md) · [MIT license](LICENSE)
+
+```sh
+python3 -m unittest discover -s tests -v  # Offline installer and data tests
+python3 bench/score.py                    # Recompute published numbers
+```
