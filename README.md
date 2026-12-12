@@ -2,6 +2,8 @@
 
 **55.2% fewer total tokens and 50% fewer model calls** in four paired trials against plain Freehand. **All 8 outputs passed independent checks.**
 
+**[♥ Donate via GitHub Sponsors](https://github.com/sponsors/TheAbsoluteInterface)** · Help fund new benchmarks, CLI support, and improvements to Hyper Neuralese.
+
 Hyper Neuralese is a short instruction for coding assistants. It groups safe operations, processes large results locally, and reports what changed.
 
 **[Install](#install)** · **[Ask your AI to install it](#ask-your-ai-to-install-it)** · **[Other CLIs](#other-clis)** · **[Turn it off](#turn-it-off)** · **[Benchmark details](bench/README.md)**
