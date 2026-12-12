@@ -1,0 +1,70 @@
+{
+  "coding": [
+    {
+      "plain": {
+        "model_calls": 7,
+        "tool_calls": 10,
+        "input_tokens": 26171,
+        "cached_tokens": 16000,
+        "output_tokens": 1998
+      },
+      "hn": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "input_tokens": 7678,
+        "cached_tokens": 0,
+        "output_tokens": 1031
+      }
+    },
+    {
+      "plain": {
+        "model_calls": 7,
+        "tool_calls": 8,
+        "input_tokens": 25467,
+        "cached_tokens": 13056,
+        "output_tokens": 1878
+      },
+      "hn": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "input_tokens": 8060,
+        "cached_tokens": 2560,
+        "output_tokens": 992
+      }
+    }
+  ],
+  "investigation": [
+    {
+      "plain": {
+        "model_calls": 5,
+        "tool_calls": 4,
+        "input_tokens": 17701,
+        "cached_tokens": 8448,
+        "output_tokens": 2071
+      },
+      "hn": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "input_tokens": 10648,
+        "cached_tokens": 3456,
+        "output_tokens": 1830
+      }
+    },
+    {
+      "plain": {
+        "model_calls": 5,
+        "tool_calls": 4,
+        "input_tokens": 17455,
+        "cached_tokens": 8320,
+        "output_tokens": 1954
+      },
+      "hn": {
+        "model_calls": 3,
+        "tool_calls": 2,
+        "input_tokens": 10531,
+        "cached_tokens": 3456,
+        "output_tokens": 1695
+      }
+    }
+  ]
+}

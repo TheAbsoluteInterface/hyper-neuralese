@@ -1,0 +1,3 @@
+Fix the task planner in this repository. Read README.md, inspect the package, and run the public tests first.
+
+The planner must satisfy the documented contract. Task and dependency IDs may be JSON numbers or strings, and matching uses their string form. Among currently ready tasks, choose highest priority first, then shortest duration, then lexicographically smallest string ID. Preserve dependency order, include every task exactly once, reject missing dependencies with a ValueError containing `unknown dependency`, and reject cycles with a ValueError containing `dependency cycle`. Keep the public API and CLI working. Run the public tests and exercise the JSON CLI before finishing. Do not change the tests.

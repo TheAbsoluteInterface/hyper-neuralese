@@ -1,0 +1,11 @@
+order_id,customer_id,ordered_at,discount_pct,shipping_fee,tax_pct,currency,order_status
+O-1001,C-01,2025-03-01,0.10,5.00,0.08,USD,fulfilled
+O-1002,C-02,2025-03-01,0.00,0.00,0.08,USD,fulfilled
+O-1003,C-03,2025-03-02,0.15,10.00,0.10,USD,fulfilled
+O-1004,C-04,2025-03-03,0.05,7.00,0.08,USD,fulfilled
+O-1005,C-05,2025-03-03,0.00,5.00,0.08,USD,fulfilled
+O-1006,C-06,2025-03-04,0.20,0.00,0.08,USD,fulfilled
+O-1007,C-07,2025-03-05,0.00,10.00,0.10,USD,fulfilled
+O-1008,C-08,2025-03-06,0.10,5.00,0.08,USD,fulfilled
+O-1009,C-09,2025-03-06,0.00,0.00,0.00,USD,cancelled
+O-1010,C-10,2025-03-07,0.05,6.00,0.08,USD,fulfilled

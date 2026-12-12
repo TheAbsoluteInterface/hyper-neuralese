@@ -1,0 +1,9 @@
+[
+  {"ticket_id":"T-3001","order_id":"O-1002","opened_at":"2025-03-09T08:00:00Z","priority":"urgent","category":"delivery_and_billing","status":"open","message":"Customer reports a second charge and a late parcel."},
+  {"ticket_id":"T-3002","order_id":"O-1004","opened_at":"2025-03-08T09:00:00Z","priority":"normal","category":"billing","status":"open","message":"Customer asks why the receipt is ten cents different."},
+  {"ticket_id":"T-3003","order_id":"O-1005","opened_at":"2025-03-09T10:00:00Z","priority":"normal","category":"delivery","status":"open","message":"Customer asks for an updated delivery estimate."},
+  {"ticket_id":"T-3004","order_id":"O-1006","opened_at":"2025-03-16T08:00:00Z","priority":"normal","category":"delivery","status":"open","message":"Customer asks about the late delivery."},
+  {"ticket_id":"T-3005","order_id":"O-1007","opened_at":"2025-03-12T08:00:00Z","priority":"normal","category":"refund","status":"open","message":"Customer asks when the partial refund will settle."},
+  {"ticket_id":"T-3006","order_id":"O-1009","opened_at":"2025-03-07T09:00:00Z","priority":"normal","category":"cancellation","status":"closed","message":"Customer cancelled before fulfillment."},
+  {"ticket_id":"T-3007","order_id":"O-1010","opened_at":"2025-03-14T09:00:00Z","priority":"normal","category":"delivery","status":"open","message":"Customer reports the parcel arrived late."}
+]

@@ -1,0 +1,11 @@
+order_id,carrier,tracking,status,promised_date,shipped_at,delivered_at
+O-1001,Northstar,NS1001,delivered,2025-03-05,2025-03-02,2025-03-05
+O-1002,Northstar,NS1002,delivered,2025-03-05,2025-03-02,2025-03-08
+O-1003,ParcelJet,PJ1003,lost,2025-03-06,2025-03-03,
+O-1004,ParcelJet,PJ1004,delivered,2025-03-07,2025-03-04,2025-03-07
+O-1005,Northstar,NS1005,in_transit,2025-03-08,2025-03-04,
+O-1006,ParcelJet,PJ1006,delivered,2025-03-10,2025-03-05,2025-03-15
+O-1007,Northstar,NS1007,delivered,2025-03-10,2025-03-06,2025-03-09
+O-1008,ParcelJet,PJ1008,label_created,2025-03-11,,
+O-1009,,CANCELLED,cancelled,2025-03-12,,
+O-1010,Northstar,NS1010,delivered,2025-03-12,2025-03-08,2025-03-13

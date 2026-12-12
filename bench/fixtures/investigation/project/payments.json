@@ -1,0 +1,16 @@
+[
+  {"payment_id":"P-2001","order_id":"O-1001","status":"captured","amount":83.16,"occurred_at":"2025-03-01T09:02:00Z"},
+  {"payment_id":"P-2002a","order_id":"O-1002","status":"captured","amount":108.00,"occurred_at":"2025-03-01T09:03:00Z"},
+  {"payment_id":"P-2002b","order_id":"O-1002","status":"captured","amount":108.00,"occurred_at":"2025-03-01T09:04:00Z"},
+  {"payment_id":"P-2003","order_id":"O-1003","status":"captured","amount":72.71,"occurred_at":"2025-03-02T10:01:00Z"},
+  {"payment_id":"R-2003","order_id":"O-1003","status":"refunded","amount":72.71,"occurred_at":"2025-03-10T14:00:00Z"},
+  {"payment_id":"P-2004","order_id":"O-1004","status":"captured","amount":48.50,"occurred_at":"2025-03-03T10:02:00Z"},
+  {"payment_id":"P-2005","order_id":"O-1005","status":"authorized","amount":221.40,"occurred_at":"2025-03-03T10:03:00Z"},
+  {"payment_id":"P-2006","order_id":"O-1006","status":"captured","amount":112.32,"occurred_at":"2025-03-04T11:01:00Z"},
+  {"payment_id":"P-2007","order_id":"O-1007","status":"captured","amount":297.00,"occurred_at":"2025-03-05T11:02:00Z"},
+  {"payment_id":"R-2007","order_id":"O-1007","status":"refunded","amount":50.00,"occurred_at":"2025-03-11T12:00:00Z"},
+  {"payment_id":"P-2008","order_id":"O-1008","status":"captured","amount":48.17,"occurred_at":"2025-03-06T12:01:00Z"},
+  {"payment_id":"P-2009","order_id":"O-1009","status":"captured","amount":200.00,"occurred_at":"2025-03-06T12:02:00Z"},
+  {"payment_id":"R-2009","order_id":"O-1009","status":"refunded","amount":200.00,"occurred_at":"2025-03-07T08:00:00Z"},
+  {"payment_id":"P-2010","order_id":"O-1010","status":"captured","amount":242.46,"occurred_at":"2025-03-07T12:03:00Z"}
+]

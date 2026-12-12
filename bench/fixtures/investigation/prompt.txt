@@ -1,0 +1,14 @@
+You are given a small order-reconciliation case in the current directory. Read every file in the project, including `policy.md`, and join the order, line-item, payment, shipment, and support records by order_id.
+
+Create `analysis_report.json` at the project root. Follow the policy exactly. Use exact cents, not binary floating-point guesses. The JSON must contain:
+
+{
+  "as_of": "2025-03-15",
+  "orders": [
+    {"order_id": "...", "customer_id": "...", "expected_total": "0.00", "paid_total": "0.00", "refund_total": "0.00", "delivery_status": "...", "late_days": 0, "issues": ["..."], "priority": "low|medium|high"}
+  ],
+  "summary": {"orders_analyzed": 0, "gross_expected_total": "0.00", "captured_total": "0.00", "refunded_total": "0.00", "net_collected_total": "0.00", "issue_counts": {}, "high_priority_orders": []},
+  "recommendations": [{"order_id": "...", "actions": ["..."]}]
+}
+
+Include exactly one order object per order, sorted by order_id. Sort each issues list alphabetically. Sort high_priority_orders, recommendation objects, and each actions list. `net_collected_total` is captured_total minus refunded_total. Do not modify source files. Validate the finished JSON with a small script or careful checks before replying. Your final reply should state the output path and validation command used.
