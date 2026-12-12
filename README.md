@@ -1,8 +1,21 @@
 # Hyper Neuralese
 
-**Use fewer model calls to finish a task.** Hyper Neuralese asks your coding assistant to group safe operations, process large results locally, and tell you what changed. It is a short Markdown instruction, not a background service or a new model.
+**55.2% fewer total tokens and 50% fewer model calls** in four paired trials against plain Freehand. **All 8 outputs passed independent checks.**
 
-**[Install](#install)** · **[Ask your AI to install it](#ask-your-ai-to-install-it)** · **[Other CLIs](#other-clis)** · **[Turn it off](#turn-it-off)** · **[Results](#results)**
+Hyper Neuralese is a short instruction for coding assistants. It groups safe operations, processes large results locally, and reports what changed.
+
+**[Install](#install)** · **[Ask your AI to install it](#ask-your-ai-to-install-it)** · **[Other CLIs](#other-clis)** · **[Turn it off](#turn-it-off)** · **[Benchmark details](bench/README.md)**
+
+## Results
+
+| Freehand benchmark | Plain Freehand | Hyper Neuralese | Reduction |
+|:--|--:|--:|--:|
+| **Total tokens** | 94,695 | 42,465 | **55.2%** |
+| Tokens excluding cached input | 48,871 | 32,993 | **32.5%** |
+| Model calls | 24 | 12 | **50.0%** |
+| Tool calls | 26 | 8 | **69.2%** |
+
+The `/hyper-neuralese` command used **68.0% fewer total tokens** on the planner bug fix and **36.9% fewer** on order reconciliation. We tested each task twice per mode. [See the trials and limitations →](bench/README.md)
 
 ## Install
 
@@ -102,17 +115,9 @@ python3 install.py freehand --remove                 # Remove both
 
 </details>
 
-## Results
+## How it works
 
-In **four paired Freehand trials**, the named command used **55.2% fewer total tokens** and **32.5% fewer tokens excluding cached input**. All eight outputs passed independent checks.
-
-| Across the two tasks | Plain Freehand | Hyper Neuralese |
-|---|---:|---:|
-| Model calls | 24 | 12 |
-| Total tokens | 94,695 | 42,465 |
-| Excluding cached input | 48,871 | 32,993 |
-
-Why it can help: each model call can send earlier context again. Instead of pasting 10,000 rows, compute the mismatch count locally and return the relevant IDs. Keep steps separate if they require review or approval.
+Each model call can send earlier context again. Instead of pasting 10,000 rows, compute the mismatch count locally and return the relevant IDs. Keep steps separate if they require review or approval.
 
 This small benchmark measured **Freehand's command**, not startup mode or other clients. It does not predict billing or subscription quota. “Neuralese” means sharing only new information here, not access to hidden model states. Inspired by Caveman's terse replies; independently implemented.
 
