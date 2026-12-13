@@ -3,7 +3,7 @@ import json
 import re
 from collections import Counter
 
-TURN = re.compile(r'^\d\d:\d\d:\d\d turn (\d+) \| context [\d,]+ / [\d,]+ tokens '
+TURN = re.compile(r'^\d\d:\d\d:\d\d turn (\d+) \| context [\d,]+(?: / [\d,]+)? tokens '
                   r'\| total in ([\d,]+) \(cached ([\d,]+)\) out ([\d,]+) '
                   r'\| ([\d.]+) min elapsed')
 FIELDS = ('input_tokens', 'cached_tokens', 'output_tokens')

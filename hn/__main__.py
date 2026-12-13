@@ -71,6 +71,17 @@ def operations(p):
     q.add_argument('kind', choices=['check', 'log', 'base'])
     q.add_argument('key')
     p.add_parser('clear', help='delete saved evidence for this workspace and scope')
+    for name, help_text in [('debug', 'show functions reached by failing unittest cases'),
+                            ('brief', 'append fresh failure evidence to a task on stdin')]:
+        q = p.add_parser(name, help=help_text)
+        q.add_argument('paths', nargs='+', help='source files or directories')
+        q.add_argument('--tests', default='tests', metavar='DIR')
+        q.add_argument('--limit', type=int, default=6000, help='source character limit')
+        q.add_argument('--run', action='store_true', required=name == 'brief',
+                       help='execute trusted project tests')
+        if name == 'brief':
+            q.add_argument('--full', action='store_true', help='use verbose JSON evidence')
+            q.add_argument('--include', action='append', default=[], metavar='FILE')
     q = p.add_parser('check', help='preview or run trusted unittest discovery')
     q.add_argument('folder', nargs='?', default='tests')
     q.add_argument('--expect', metavar='TEST_IDS_FILE')
@@ -89,6 +100,9 @@ def operation(a):
         return ws.edit(a.file, a.digest, a.old, a.new)
     if a.action == 'clear':
         return ws.clear()
+    if a.action == 'debug':
+        from .debug import debug
+        return debug(a.paths, a.tests, run=a.run, limit=a.limit)
     if a.action == 'check':
         from .checks import check
         if a.recipe and (a.folder != 'tests' or a.expect):
@@ -110,6 +124,11 @@ def main(argv=None):
     q.add_argument('--log', type=Path)
     a = parser.parse_args(argv)
     try:
+        if a.action == 'brief':
+            import sys
+            from .debug import brief
+            print(brief(sys.stdin.read(), a.include, a.paths, a.tests, limit=a.limit, full=a.full))
+            return
         if a.action == 'meter':
             from .meter import measure
             with a.events.open(encoding='utf-8') as events:

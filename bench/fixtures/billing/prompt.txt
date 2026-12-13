@@ -1,0 +1,1 @@
+Fix the subscription billing regressions in this repository. Read README.md, inspect the implementation and run the public tests before editing. Follow the documented contract for partial months, boundaries, credits and rounding. Preserve the API and supported input range. Don't change the tests. Run them again after editing and report the result.

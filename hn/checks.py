@@ -54,6 +54,22 @@ def assess(spec, code, report, output, current):
                 log=report['log'], **details)
 
 
+def execute(folder, trace=None):
+    with tempfile.TemporaryDirectory() as tmp:
+        destination = Path(tmp) / 'result.json'
+        extra = []
+        if trace is not None:
+            config = Path(tmp) / 'trace.json'
+            config.write_text(json.dumps(trace), encoding='utf-8')
+            extra.append(str(config))
+        proc = subprocess.run([sys.executable, '-I', '-B', '-W', 'default', str(RUNNER),
+                               folder, str(destination), *extra], stdout=subprocess.PIPE,
+                              stderr=subprocess.STDOUT, timeout=120, check=False)
+        output = proc.stdout.decode(errors='backslashreplace')
+        report = json.loads(destination.read_bytes()) if destination.is_file() else None
+    return proc.returncode, report, output
+
+
 def check(folder, manifest=None, *, run=False, save=False, recipe=None):
     if recipe:
         prior = load(recipe, 'check')['plan']
@@ -64,15 +80,9 @@ def check(folder, manifest=None, *, run=False, save=False, recipe=None):
         spec = plan(folder, manifest)
     if not run:
         return dict(spec, status='preview')
-    with tempfile.TemporaryDirectory() as tmp:
-        destination = Path(tmp) / 'result.json'
-        proc = subprocess.run([sys.executable, '-I', '-B', '-W', 'default', str(RUNNER),
-                               spec['folder'], str(destination)], stdout=subprocess.PIPE,
-                              stderr=subprocess.STDOUT, timeout=120, check=False)
-        output = proc.stdout.decode(errors='backslashreplace')
-        report = json.loads(destination.read_bytes()) if destination.is_file() else None
-    result = assess(spec, proc.returncode, report, output, binding())
+    code, report, output = execute(spec['folder'])
+    result = assess(spec, code, report, output, binding())
     if save:
-        result['handle'] = archive('check', dict(plan=spec, exit=proc.returncode,
+        result['handle'] = archive('check', dict(plan=spec, exit=code,
                                                 report=report, output=output))
     return result

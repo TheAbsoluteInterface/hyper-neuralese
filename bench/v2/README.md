@@ -1,4 +1,6 @@
-# Freehand · v2 preview results
+# Freehand · v2 table results
+
+[Python repair results →](repairs.md)
 
 **36.6% fewer total tokens** in four matched pairs versus the v1.1 command on two grouping tasks. **All 16 runs passed** including the first eight exploratory runs. This is not a result for coding tasks or general traffic. [Try the helper](../../V2.md) · [Counters: ledger](ledger.json) · [Counters: returns](returns.json)
 

@@ -68,6 +68,7 @@ class Telemetry(TestCase):
         fmt = '09:00:00 turn {} | context 1,000 / 272,000 tokens | total in {} (cached {}) out {} | 0.1 min elapsed'
         log = [fmt.format(1,1000,0,20), fmt.format(2,'1,500',500,100)]
         row = measure(map(json.dumps,records),log)
+        self.assertEqual(stages([line.replace(' / 272,000', '') for line in log]), row['stages'])
         self.assertEqual(row['tool_bytes'], [6])
         self.assertEqual(row['retries'], 1)
         self.assertEqual(row['stages'][1]['output_tokens'], 80)

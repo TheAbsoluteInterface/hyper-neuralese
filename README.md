@@ -4,7 +4,7 @@
 
 **[♥ Donate via GitHub Sponsors](https://github.com/sponsors/TheAbsoluteInterface)** · Help fund new benchmarks, CLI support, and improvements to Hyper Neuralese.
 
-**[Try the optional v2 preview →](V2.md)** · [36.6% fewer tokens than the v1.1 command](bench/v2/README.md) in four matched Freehand pairs on two table tasks with built-in verification. Experimental; the default installer still uses v1.1.
+**[Optional v2 preview](V2.md)** vs the v1.1 command on Freehand: [36.6% fewer total tokens on table tasks](bench/v2/README.md) and [27.1% fewer on Python repairs](bench/v2/repairs.md). Repairs used **more output tokens** and took longer overall. These are separate small trials, not additive savings or plan usage. The installer still uses v1.1.
 
 Hyper Neuralese is a short instruction for coding assistants. It groups safe operations, processes large results locally, and reports what changed.
 

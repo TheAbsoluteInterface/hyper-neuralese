@@ -1,0 +1,290 @@
+{
+  "repeat": [
+    {
+      "input_tokens": 7325,
+      "cached_tokens": 2176,
+      "output_tokens": 1113,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "done": true,
+      "verified": true,
+      "retries": 0,
+      "tool_bytes": [
+        6685,
+        888
+      ],
+      "stages": [
+        {
+          "input_tokens": 905,
+          "cached_tokens": 0,
+          "output_tokens": 101,
+          "elapsed_min": 0.1
+        },
+        {
+          "input_tokens": 2628,
+          "cached_tokens": 0,
+          "output_tokens": 919,
+          "elapsed_min": 0.4
+        },
+        {
+          "input_tokens": 3792,
+          "cached_tokens": 2176,
+          "output_tokens": 93,
+          "elapsed_min": 0.5
+        }
+      ],
+      "seconds": 28.87
+    },
+    {
+      "input_tokens": 7584,
+      "cached_tokens": 2176,
+      "output_tokens": 1027,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "done": true,
+      "verified": true,
+      "retries": 0,
+      "tool_bytes": [
+        6685,
+        2741
+      ],
+      "stages": [
+        {
+          "input_tokens": 903,
+          "cached_tokens": 0,
+          "output_tokens": 100,
+          "elapsed_min": 0.1
+        },
+        {
+          "input_tokens": 2625,
+          "cached_tokens": 0,
+          "output_tokens": 785,
+          "elapsed_min": 0.4
+        },
+        {
+          "input_tokens": 4056,
+          "cached_tokens": 2176,
+          "output_tokens": 142,
+          "elapsed_min": 0.4
+        }
+      ],
+      "seconds": 26.26
+    }
+  ],
+  "hint": [
+    {
+      "input_tokens": 12388,
+      "cached_tokens": 2560,
+      "output_tokens": 1657,
+      "model_calls": 4,
+      "tool_calls": 3,
+      "done": true,
+      "verified": true,
+      "retries": 0,
+      "tool_bytes": [
+        8130,
+        66,
+        675
+      ],
+      "stages": [
+        {
+          "input_tokens": 935,
+          "cached_tokens": 0,
+          "output_tokens": 101,
+          "elapsed_min": 0.1
+        },
+        {
+          "input_tokens": 2966,
+          "cached_tokens": 0,
+          "output_tokens": 757,
+          "elapsed_min": 0.4
+        },
+        {
+          "input_tokens": 3798,
+          "cached_tokens": 0,
+          "output_tokens": 692,
+          "elapsed_min": 0.7
+        },
+        {
+          "input_tokens": 4689,
+          "cached_tokens": 2560,
+          "output_tokens": 107,
+          "elapsed_min": 0.7
+        }
+      ],
+      "seconds": 43.64
+    },
+    {
+      "input_tokens": 12424,
+      "cached_tokens": 5888,
+      "output_tokens": 1729,
+      "model_calls": 4,
+      "tool_calls": 3,
+      "done": true,
+      "verified": true,
+      "retries": 0,
+      "tool_bytes": [
+        8166,
+        66,
+        675
+      ],
+      "stages": [
+        {
+          "input_tokens": 933,
+          "cached_tokens": 0,
+          "output_tokens": 99,
+          "elapsed_min": 0.1
+        },
+        {
+          "input_tokens": 2962,
+          "cached_tokens": 0,
+          "output_tokens": 765,
+          "elapsed_min": 0.4
+        },
+        {
+          "input_tokens": 3802,
+          "cached_tokens": 2560,
+          "output_tokens": 724,
+          "elapsed_min": 0.6
+        },
+        {
+          "input_tokens": 4727,
+          "cached_tokens": 3328,
+          "output_tokens": 141,
+          "elapsed_min": 0.7
+        }
+      ],
+      "seconds": 43.25
+    }
+  ],
+  "full": [
+    {
+      "input_tokens": 11213,
+      "cached_tokens": 5120,
+      "output_tokens": 1078,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "done": true,
+      "verified": true,
+      "retries": 0,
+      "tool_bytes": [
+        8493,
+        14
+      ],
+      "stages": [
+        {
+          "input_tokens": 2040,
+          "cached_tokens": 0,
+          "output_tokens": 66,
+          "elapsed_min": 0.1
+        },
+        {
+          "input_tokens": 4108,
+          "cached_tokens": 1536,
+          "output_tokens": 894,
+          "elapsed_min": 0.4
+        },
+        {
+          "input_tokens": 5065,
+          "cached_tokens": 3584,
+          "output_tokens": 118,
+          "elapsed_min": 0.5
+        }
+      ],
+      "seconds": 30.92
+    },
+    {
+      "input_tokens": 10512,
+      "cached_tokens": 1536,
+      "output_tokens": 997,
+      "model_calls": 3,
+      "tool_calls": 2,
+      "done": true,
+      "verified": true,
+      "retries": 0,
+      "tool_bytes": [
+        6865,
+        65
+      ],
+      "stages": [
+        {
+          "input_tokens": 2040,
+          "cached_tokens": 0,
+          "output_tokens": 90,
+          "elapsed_min": 0.1
+        },
+        {
+          "input_tokens": 3803,
+          "cached_tokens": 0,
+          "output_tokens": 792,
+          "elapsed_min": 0.4
+        },
+        {
+          "input_tokens": 4669,
+          "cached_tokens": 1536,
+          "output_tokens": 115,
+          "elapsed_min": 0.4
+        }
+      ],
+      "seconds": 25.59
+    }
+  ],
+  "compact": [
+    {
+      "input_tokens": 5618,
+      "cached_tokens": 0,
+      "output_tokens": 1697,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "done": true,
+      "verified": true,
+      "retries": 0,
+      "tool_bytes": [
+        2115
+      ],
+      "stages": [
+        {
+          "input_tokens": 1690,
+          "cached_tokens": 0,
+          "output_tokens": 1583,
+          "elapsed_min": 0.6
+        },
+        {
+          "input_tokens": 3928,
+          "cached_tokens": 0,
+          "output_tokens": 114,
+          "elapsed_min": 0.7
+        }
+      ],
+      "seconds": 40.74
+    },
+    {
+      "input_tokens": 4731,
+      "cached_tokens": 0,
+      "output_tokens": 1387,
+      "model_calls": 2,
+      "tool_calls": 1,
+      "done": true,
+      "verified": true,
+      "retries": 0,
+      "tool_bytes": [
+        14
+      ],
+      "stages": [
+        {
+          "input_tokens": 1692,
+          "cached_tokens": 0,
+          "output_tokens": 1284,
+          "elapsed_min": 0.5
+        },
+        {
+          "input_tokens": 3039,
+          "cached_tokens": 0,
+          "output_tokens": 103,
+          "elapsed_min": 0.5
+        }
+      ],
+      "seconds": 33.31
+    }
+  ]
+}

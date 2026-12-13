@@ -1,0 +1,1 @@
+Fix the line reader in this project. Read README.md, inspect the implementation and run the public tests before edits. Follow the streaming and error handling contract. Preserve the API, don't change tests, and rerun them after editing. Report the outcome.
